@@ -8,13 +8,13 @@ namespace BankSystem.Core
     {
         private const int MaxFreeWithdrawals = 3;
         private decimal interestRate;
-        public decimal InterestRate
+        public decimal InterestRate // 0.05 = 5%
         {
             get => interestRate;
             private set
             {
                 if(value < 0 || value > 1)
-                    throw new ArgumentOutOfRangeException(nameof(InterestRate), "Stopa procentowa musi byc liczba z zakresu od 0 do 1");
+                    throw new ArgumentOutOfRangeException(nameof(InterestRate), "Stopa procentowa musi byc liczba z zakresu od 0 do 1"); 
                 interestRate = value;
             }
         }
