@@ -1,6 +1,10 @@
 ﻿using System.Configuration;
 using System.Data;
 using System.Windows;
+using BankSystem.Core;
+using BankSystem.Core.Data;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace BankSystem.Wpf;
 
@@ -9,5 +13,14 @@ namespace BankSystem.Wpf;
 /// </summary>
 public partial class App : Application
 {
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        using (var db = new BankDbContext())
+        {
+            db.Database.Migrate();
+        }
+
+        base.OnStartup(e);
+    }
 }
 
