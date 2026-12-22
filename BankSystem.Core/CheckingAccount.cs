@@ -35,6 +35,11 @@ namespace BankSystem.Core
             OverdraftLimit = overdraftLimit;
             DailyLimit = dailyLimit;
         }
+        protected CheckingAccount(string iban, decimal overdraftLimit, decimal dailyLimit) : base(iban)
+        {
+            OverdraftLimit = overdraftLimit;
+            DailyLimit = dailyLimit;
+        }
         protected override void ValidateWithdrawal(decimal amount)
         {
             if (amount > Balance + OverdraftLimit)

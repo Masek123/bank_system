@@ -24,6 +24,11 @@ namespace BankSystem.Core
             InterestRate = interestRate;
             FreeWithdrawalsLeft = MaxFreeWithdrawals;
         }
+        protected SavingsAccount(string iban,  decimal interestRate) : base(iban)
+        {
+            InterestRate = interestRate;
+            FreeWithdrawalsLeft = MaxFreeWithdrawals;
+        }
 
         protected override void ValidateWithdrawal(decimal amount)
         {

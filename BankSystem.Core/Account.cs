@@ -22,7 +22,7 @@ namespace BankSystem.Core
         public bool IsBlocked { get; private set; }
         public DateTime CreatedAt { get; private set; }
         public int OwnerId {  get; private set; }
-        public Customer Owner { get; private set; }
+        public Customer Owner { get; private set; } = null!;
 
         protected Account(string iban, Customer owner)
         {
@@ -30,6 +30,11 @@ namespace BankSystem.Core
             if(owner is null)
                 throw new ArgumentNullException(nameof(owner), "Wlasciciel nie moze byc pustym obiektem");
             Owner = owner;
+            CreatedAt = DateTime.Now;
+        }
+        protected Account(string iban)
+        {
+            Iban = iban;
             CreatedAt = DateTime.Now;
         }
 
